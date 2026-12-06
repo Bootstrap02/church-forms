@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Church structure | Celestial Church of Nigeria</title>
+<style>
+:root{--ink:#0f172a;--mute:#64748b;--line:#cbd5e1;--bg:#f8fafc;--card:#fff;--brand:#1b3a5c;--bad:#b91c1c;--ok:#047857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid #e2e8f0;padding:14px 16px}
+header b{display:block;font-size:15px}header span{font-size:12px;color:var(--mute)}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;margin:0 0 4px;color:var(--brand)}
+.intro{color:#475569;font-size:14px;margin:0 0 4px}.req{font-size:12px;color:var(--mute);margin:0 0 20px}
+section{background:var(--card);border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:0 0 18px}
+section h2{font-size:16px;margin:0 0 12px}
+.f{margin:0 0 14px}.f:last-child{margin-bottom:0}
+label.l{display:block;font-size:14px;font-weight:600}
+.help{font-size:12px;color:var(--mute);margin:1px 0 0}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;margin-top:4px;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.err{color:var(--bad);font-size:13px;margin:4px 0 0}
+.bad input,.bad select,.bad textarea{border-color:var(--bad)}
+.date{display:flex;gap:8px;margin-top:4px}.date select,.date input{margin-top:0}.date .d{width:84px}.date .m{flex:1;min-width:0}.date .y{width:96px}
+.yn{display:flex;gap:10px;margin-top:4px}.yn label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 16px;background:#fff}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14px}.cons input{width:20px;height:20px;margin-top:2px;flex:none}
+.year{max-width:9rem}
+.row{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:12px;margin:0 0 12px}
+.row h3{font-size:14px;margin:0 0 10px;color:#334155}
+.grid{display:grid;gap:12px}@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.link{background:none;border:0;color:var(--bad);font:inherit;font-size:14px;padding:6px 0;cursor:pointer}
+.btn2{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.send{width:100%;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.send[disabled]{opacity:.6;cursor:default}
+.top{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 16px}
+.test{background:#fef3c7;color:#78350f;text-align:center;font-size:12px;font-weight:600;padding:8px}
+.done{background:#fff;border:1px solid #a7f3d0;border-radius:16px;padding:28px 18px;text-align:center}
+.done h1{color:var(--ok)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+noscript{display:block;padding:16px;color:var(--bad)}
+</style>
+</head>
+<body>
+<div id="testbar"></div>
+<header><b>Celestial Church of Nigeria</b><span>Church information form</span></header>
+<main id="app"><noscript>This form needs JavaScript. Please use a recent phone or computer browser.</noscript></main>
+
+<script>
+/* ==== SET THIS ONE LINE ====
+   Paste the Google Apps Script "Web app" address between the quotes (it ends in /exec).
+   See the guide "Connecting the forms to Google Sheets". Leave it empty for a test: the form works, nothing is saved. */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbyxvAF9G2K1wUJdxOG9ZE0c44558pl1PDCFm3dg0LQXOlNpgslKfbqSZtsUNxHTLoTs/exec";
+/* ===== end ===== */
+
+var FORM = {"id":"church-structure","title":"Church structure","short":"A region, superintendency, archdiocese or parish","intro":"One form for each unit. Start from the top (Region), then work down. If you are not sure of something, leave it blank.","sections":[{"title":"The unit","fields":[{"name":"unitType","label":"What kind of unit is it?","kind":"select","options":["Region","General Superintendency","Superintendency","Archdiocese","Parish"],"required":true},{"name":"unitName","label":"Name of the unit","kind":"text","required":true,"max":160,"help":"Write it as the church uses it."},{"name":"unitCode","label":"Unit code (if the church already has one)","kind":"text","max":30},{"name":"parentName","label":"Which unit is directly above it?","kind":"text","max":160,"help":"For a parish, write its archdiocese. For a region, leave blank."},{"name":"parentType","label":"Kind of unit above","kind":"select","options":["Region","General Superintendency","Superintendency","Archdiocese","Parish"]}]},{"title":"Parish details (parishes only)","fields":[{"name":"address","label":"Full address","kind":"textarea","max":400},{"name":"unitPhone","label":"Parish phone","kind":"tel","max":30},{"name":"unitEmail","label":"Parish email","kind":"email","max":160},{"name":"yearFounded","label":"Year founded","kind":"year"}]},{"title":"Who heads it now?","fields":[{"name":"headName","label":"Name of the head","kind":"text","max":160,"help":"Leave blank if the post is vacant."},{"name":"headPhone","label":"Head’s phone","kind":"tel","max":30}]},{"title":"Who is filling this form?","help":"So the church office can call you if something is unclear.","fields":[{"name":"filledByName","label":"Your name","kind":"text","required":true,"max":120},{"name":"filledByPhone","label":"Your phone number","kind":"tel","required":true,"max":30}]}]};
+
+(function(){
+"use strict";
+var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, PHONE=/^[0-9+()\-\s]{6,30}$/;
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var app=document.getElementById("app");
+if(!ENDPOINT){document.getElementById("testbar").innerHTML='<div class="test">TEST MODE: answers are NOT saved anywhere yet.</div>';}
+
+function el(tag,attrs,kids){var n=document.createElement(tag);for(var k in (attrs||{})){var v=attrs[k];if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(v!==false&&v!==null&&v!==undefined)n.setAttribute(k,v===true?"":v);}
+ (kids||[]).forEach(function(c){if(c)n.appendChild(typeof c==="string"?document.createTextNode(c):c)});return n}
+function blank(v){return v===undefined||v===null||String(v).trim()===""}
+function fieldsOf(){var a=[];FORM.sections.forEach(function(s){s.fields.forEach(function(f){a.push(f)})});return a}
+function newId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)}
+function today(){return new Date().toISOString().slice(0,10)}
+
+var values,errors,widgets;
+
+function initial(){var v={website:""};fieldsOf().forEach(function(f){v[f.name]=f.kind==="rows"?[{}]:f.kind==="consent"?false:""});return v}
+
+/* ---------- checks (same rules as the church platform) ---------- */
+function checkValue(f,v){
+ if(blank(v))return f.required?f.label+" is needed.":"";
+ var t=String(v).trim();
+ if(f.max&&t.length>f.max)return f.label+" is too long.";
+ if(f.kind==="email"&&!EMAIL.test(t))return "That email does not look right.";
+ if(f.kind==="tel"&&!PHONE.test(t))return "That phone number does not look right.";
+ if(f.kind==="year"){var y=Number(t);if(!/^\d{4}$/.test(t)||y<1900||y>new Date().getFullYear())return "Please enter a 4-digit year."}
+ if(f.kind==="select"&&f.options&&f.options.indexOf(t)<0)return "Please choose from the list.";
+ if(f.kind==="yesno"&&t!=="Yes"&&t!=="No")return "Please choose Yes or No.";
+ return ""}
+function validate(){
+ var e={},labels={};
+ fieldsOf().forEach(function(f){labels[f.name]=f.label;
+  if(f.kind==="consent"){if(f.required&&values[f.name]!==true)e[f.name]="Please tick to agree.";return}
+  if(f.kind==="rows"){
+   var rows=values[f.name].filter(function(r){return Object.keys(r).some(function(k){return !blank(r[k])})});
+   if(f.required&&rows.length===0)e[f.name]="Add at least one line.";
+   values[f.name].forEach(function(r,i){var used=Object.keys(r).some(function(k){return !blank(r[k])});if(!used)return;
+    f.columns.forEach(function(c){var p=checkValue(c,r[c.name]);if(p)e[f.name+"."+i+"."+c.name]=p});
+    if(!blank(r.fromYear)&&!blank(r.toYear)&&Number(r.toYear)<Number(r.fromYear))e[f.name+"."+i+".toYear"]="“To” cannot be before “From”."});
+   return}
+  var p=checkValue(f,values[f.name]);if(p)e[f.name]=p});
+ (FORM.needOneOf||[]).forEach(function(names){if(names.every(function(n){return blank(values[n])}))e[names[0]]="Please give at least one of: "+names.map(function(n){return labels[n]}).join(" or ")+"."});
+ (FORM.needIf||[]).forEach(function(r){var k=Object.keys(r.when)[0];if(values[k]===r.when[k])r.require.forEach(function(n){if(blank(values[n]))e[n]=labels[n]+" is needed."})});
+ return e}
+
+/* ---------- what is sent ---------- */
+function columns(){var c=[];fieldsOf().forEach(function(f){if(f.kind==="rows"){c.push({key:"lineNumber",label:"Line number"});f.columns.forEach(function(x){c.push({key:x.name,label:x.label})})}else c.push({key:f.name,label:f.label})});return c}
+function records(){
+ var shared={},rf=null;
+ fieldsOf().forEach(function(f){if(f.kind==="rows")rf=f;else shared[f.name]=f.kind==="consent"?(values[f.name]===true?"Yes":"No"):String(values[f.name]==null?"":values[f.name]).trim()});
+ if(!rf)return [shared];
+ return values[rf.name].filter(function(r){return Object.keys(r).some(function(k){return !blank(r[k])})}).map(function(r,i){
+  var o={};for(var k in shared)o[k]=shared[k];o.lineNumber=String(i+1);rf.columns.forEach(function(c){o[c.name]=String(r[c.name]==null?"":r[c.name]).trim()});return o})}
+function send(){
+ var payload={submissionId:newId(),formId:FORM.id,formTitle:FORM.title,submittedAt:new Date().toISOString(),columns:columns(),records:records(),website:values.website||""};
+ if(!ENDPOINT)return new Promise(function(res){setTimeout(function(){res({testMode:true})},600)});
+ return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(j){return{r:r,j:j}},function(){return{r:r,j:null}})},function(){throw new Error("Could not reach the church form service. Check your internet and press Send again. Your answers are still here.")}).then(function(x){
+  if(!x.r.ok||!x.j||!x.j.ok)throw new Error((x.j&&x.j.error)||"The form was not saved. Please try again in a moment.");return{testMode:false}})}
+
+/* ---------- drawing ---------- */
+function errNode(key){return errors[key]?el("p",{class:"err",role:"alert",text:errors[key]}):null}
+function control(f,get,set,id){
+ var kind=f.kind;
+ if(kind==="textarea"){var t=el("textarea",{id:id,maxlength:f.max});t.value=get();t.oninput=function(){set(t.value)};return t}
+ if(kind==="select"){var s=el("select",{id:id},[el("option",{value:"",text:"Choose…"})].concat(f.options.map(function(o){return el("option",{value:o,text:o})})));s.value=get();s.onchange=function(){set(s.value)};return s}
+ if(kind==="yesno"){var w=el("div",{class:"yn",role:"radiogroup","aria-label":f.label});["Yes","No"].forEach(function(o){var r=el("input",{type:"radio",name:id});r.checked=get()===o;r.onchange=function(){set(o)};w.appendChild(el("label",{},[r,o]))});return w}
+ if(kind==="date"){return dateControl(f,get,set)}
+ if(kind==="year"){var y=el("input",{id:id,type:"text",inputmode:"numeric",maxlength:4,placeholder:"e.g. 1998",class:"year",autocomplete:"off"});y.value=get();y.oninput=function(){y.value=y.value.replace(/\D/g,"").slice(0,4);set(y.value)};return y}
+ var i=el("input",{id:id,type:kind==="email"?"email":kind==="tel"?"tel":"text",inputmode:kind==="tel"?"tel":false,maxlength:f.max,autocomplete:"off"});i.value=get();i.oninput=function(){set(i.value)};return i}
+
+/* Day / Month / Year boxes: the same on every phone, and the year is typed (no scrolling back to 1960). */
+function dateControl(f,get,set){
+ var cur=get(),m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(cur||""),st=m?{y:m[1],m:String(+m[2]),d:String(+m[3])}:{y:"",m:"",d:""};
+ var note=el("p",{class:"err",role:"alert"});note.style.display="none";
+ var d=el("select",{class:"d","aria-label":f.label+": day"}),mo=el("select",{class:"m","aria-label":f.label+": month"}),y=el("input",{class:"y",type:"text",inputmode:"numeric",maxlength:4,placeholder:"Year","aria-label":f.label+": year",autocomplete:"off"});
+ function fillDays(){var n=(st.m&&st.y.length===4)?new Date(+st.y,+st.m,0).getDate():31;d.innerHTML="";d.appendChild(el("option",{value:"",text:"Day"}));for(var i=1;i<=n;i++)d.appendChild(el("option",{value:String(i),text:String(i)}));d.value=st.d}
+ mo.appendChild(el("option",{value:"",text:"Month"}));MONTHS.forEach(function(n,i){mo.appendChild(el("option",{value:String(i+1),text:n}))});
+ mo.value=st.m;y.value=st.y;fillDays();
+ function upd(){
+  if(st.m&&st.y.length===4){var n=new Date(+st.y,+st.m,0).getDate();if(+st.d>n)st.d=String(n)}
+  fillDays();note.style.display="none";
+  if(!(st.d&&st.m&&st.y.length===4)){set("");return}
+  var c=st.y+"-"+("0"+st.m).slice(-2)+"-"+("0"+st.d).slice(-2);
+  if(st.y<"1900"){note.textContent="Please check the year.";note.style.display="";set("");return}
+  if(c>today()){note.textContent="That date is in the future.";note.style.display="";set("");return}
+  set(c)}
+ d.onchange=function(){st.d=d.value;upd()};mo.onchange=function(){st.m=mo.value;upd()};y.oninput=function(){y.value=y.value.replace(/\D/g,"").slice(0,4);st.y=y.value;upd()};
+ return el("div",{},[el("div",{class:"date",role:"group","aria-label":f.label},[d,mo,y]),note])}
+
+function field(f,get,set,idp,errKey){
+ var id=idp+"-"+f.name;
+ if(f.kind==="consent"){var c=el("input",{type:"checkbox",id:id});c.checked=get()===true;c.onchange=function(){set(c.checked)};return el("div",{class:"f"+(errors[errKey]?" bad":"")},[el("label",{class:"cons"},[c,el("span",{text:f.label})]),errNode(errKey)])}
+ return el("div",{class:"f"+(errors[errKey]?" bad":"")},[el("label",{class:"l","for":id,text:f.label+(f.required?" *":"")}),f.help?el("p",{class:"help",text:f.help}):null,control(f,get,set,id),errNode(errKey)])}
+
+function draw(keepScroll){
+ var y=window.scrollY;app.innerHTML="";
+ var form=el("form",{novalidate:true});
+ form.appendChild(el("h1",{text:FORM.title}));
+ form.appendChild(el("p",{class:"intro",text:FORM.intro}));
+ form.appendChild(el("p",{class:"req",text:"Questions marked * must be answered."}));
+ var n=Object.keys(errors).length;
+ if(n)form.appendChild(el("p",{class:"top",role:"alert",text:"Please fix the "+(n===1?"one item":n+" items")+" marked in red below."}));
+ form.appendChild(el("div",{class:"hp","aria-hidden":"true"},[el("label",{},["Website ",(function(){var i=el("input",{tabindex:"-1",autocomplete:"off"});i.value=values.website;i.oninput=function(){values.website=i.value};return i})()])]));
+ FORM.sections.forEach(function(s){
+  var sec=el("section",{},[el("h2",{text:s.title})]);
+  s.fields.forEach(function(f){
+   if(f.kind==="rows"){
+    var rows=values[f.name],box=el("div",{});
+    rows.forEach(function(r,i){
+     var g=el("div",{class:"grid"});
+     f.columns.forEach(function(c){g.appendChild(field(c,function(){return r[c.name]||""},function(v){r[c.name]=v},f.name+i,f.name+"."+i+"."+c.name))});
+     var fs=el("div",{class:"row"},[el("h3",{text:f.itemLabel+" "+(i+1)}),g]);
+     if(rows.length>1){var b=el("button",{type:"button",class:"link",text:"Remove this line"});b.onclick=function(){rows.splice(i,1);draw()};fs.appendChild(b)}
+     box.appendChild(fs)});
+    if(rows.length<f.maxRows){var add=el("button",{type:"button",class:"btn2",text:"+ Add another "+f.itemLabel.toLowerCase()});add.onclick=function(){rows.push({});draw()};box.appendChild(add)}
+    var en=errNode(f.name);if(en)box.appendChild(en);sec.appendChild(box)
+   }else sec.appendChild(field(f,function(){return values[f.name]},function(v){values[f.name]=v},FORM.id,f.name))});
+  form.appendChild(sec)});
+ var btn=el("button",{type:"submit",class:"send",text:"Send"});form.appendChild(btn);
+ var msg=el("p",{class:"top",role:"alert"});msg.style.display="none";form.insertBefore(msg,btn);
+ form.onsubmit=function(ev){ev.preventDefault();if(btn.disabled)return;
+  errors=validate();msg.style.display="none";
+  if(Object.keys(errors).length){draw();var first=document.querySelector(".bad");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});else window.scrollTo(0,0);return}
+  btn.disabled=true;btn.textContent="Sending…";
+  send().then(function(r){done(r.testMode)},function(e){btn.disabled=false;btn.textContent="Send";msg.textContent=e.message;msg.style.display="";msg.scrollIntoView({block:"center"})})};
+ app.appendChild(form);if(keepScroll!==false)window.scrollTo(0,y)}
+
+function done(test){
+ app.innerHTML="";window.scrollTo(0,0);
+ var b=el("button",{type:"button",class:"send",text:"Fill another "+FORM.title.toLowerCase()+" form"});b.onclick=function(){values=initial();errors={};draw()};
+ app.appendChild(el("div",{class:"done",role:"status"},[el("h1",{text:"Thank you"}),el("p",{text:test?"Test mode: this form worked, but nothing was saved.":"Your answers have been sent to the church office."}),b]))}
+
+values=initial();errors={};draw();
+})();
+</script>
+</body>
+</html>
