@@ -249,7 +249,12 @@ function findOrCreateParishCode_(ss, parishName, regionName) {
       }
     }
   }
-  const prefix = region.toUpperCase().replace(/[^A-Z]/g, "").substring(0, 3).padEnd(3, "X");
+  const words = region.toUpperCase().match(/[A-Z]+/g) || [];
+  let prefix;
+  if (words.length === 2) prefix = (words[0].substring(0, 2) + words[1].substring(0, 1));
+  else if (words.length === 1) prefix = words[0].substring(0, 3);
+  else prefix = words.slice(0, 3).map(function(w) { return w.charAt(0); }).join("");
+  prefix = prefix.padEnd(3, "X").substring(0, 3);
   for (let attempt = 0; attempt < 100; attempt++) {
     const code = prefix + String(Math.floor(100 + Math.random() * 900));
     if (!parishCodeExists_(ss, code)) return code;
