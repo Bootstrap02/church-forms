@@ -179,7 +179,14 @@ function saveRecords_(ss, tabName, payload) {
   const columns = payload.columns.map(function(c) {
     return { key: c.key || c.name, label: c.label || c.key || c.name };
   });
-  saveRowsWithKeys_(ss, tabName, columns, payload.records);
+  const records = payload.records.map(function(record) {
+    const copy = Object.assign({}, record);
+    copy.__submissionId = payload.submissionId || "";
+    copy.__submittedAt = payload.submittedAt || new Date().toISOString();
+    copy.__formId = payload.formId || tabName;
+    return copy;
+  });
+  saveRowsWithKeys_(ss, tabName, columns, records);
 }
 
 function saveRowsWithKeys_(ss, tabName, columns, records) {
@@ -214,9 +221,9 @@ function saveRowsWithKeys_(ss, tabName, columns, records) {
       "Form ID": tabName
     };
     return actualHeader.map(function(label) {
-      if (label === "Submission ID") return safeCell_(record.personSubmissionId || "");
-      if (label === "Submitted At") return new Date().toISOString();
-      if (label === "Form ID") return tabName;
+      if (label === "Submission ID") return safeCell_(record.__submissionId || record.personSubmissionId || "");
+      if (label === "Submitted At") return safeCell_(record.__submittedAt || new Date().toISOString());
+      if (label === "Form ID") return safeCell_(record.__formId || tabName);
       return Object.prototype.hasOwnProperty.call(valuesByLabel, label) ? valuesByLabel[label] : "";
     });
   });
