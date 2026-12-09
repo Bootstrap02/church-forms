@@ -22,7 +22,8 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycbyxvAF9G2K1wUJdxOG9ZE0c4
 const app=document.getElementById("app");
 const positions=["Member","Assistant","Parish Shepherd","Archdiocese Head","Superintendent","General Superintendent","Regional Head","Other"];
 const fields=[
-{name:"ecclesiasticalTitle",label:"Title / Ecclesiastical Title",type:"text",help:"Enter the title you use in the church or in formal correspondence.",placeholder:"e.g. Mr, Mrs, Anointed Prophet"},
+{name:"personalTitle",label:"Title",type:"text",help:"Enter a personal title if you use one. This is optional.",placeholder:"e.g. Mr, Mrs, Dr"},
+{name:"ecclesiasticalTitle",label:"Ecclesiastical Title",type:"text",help:"Enter your church title, if you have one.",placeholder:"e.g. Anointed Prophet"},
 {name:"firstName",label:"First Name",type:"text",required:true,placeholder:"Enter your first name"},
 {name:"middleName",label:"Middle Name",type:"text",placeholder:"Enter your middle name, if any"},
 {name:"lastName",label:"Last Name",type:"text",required:true,placeholder:"Enter your surname"},
@@ -34,7 +35,7 @@ const fields=[
 {name:"nextOfKinName",label:"Next of Kin Name",type:"text",placeholder:"Enter the full name of your next of kin"},
 {name:"nextOfKinPhone",label:"Next of Kin Phone Number",type:"tel",placeholder:"Enter your next of kin's phone number"},
 {name:"currentPosition",label:"Current Position / Office in the Church",type:"select",required:true,options:positions,placeholder:"Select your current position or office",help:"Choose the position or office you currently hold. Select Other if it is not listed."},
-{name:"ecclesiasticalRank",label:"Ecclesiastical Rank",type:"text",placeholder:"e.g. Anointed Prophet"},
+
 {name:"positionStartDate",label:"Date You Assumed Your Current Position / Office",type:"date",help:"Enter the date you officially assumed your present position or office."},
 {name:"becameShepherdDate",label:"Date You Became a Shepherd",type:"date",help:"Complete this if you have been appointed as a shepherd."},
 {name:"ordinationDate",label:"Date of Ordination / Consecration",type:"date",help:"Enter your ordination or consecration date, if applicable."},
@@ -46,7 +47,7 @@ const fields=[
 {name:"parishYearEstablished",label:"Year the Parish Was Established",type:"number",help:"Enter the year the parish was founded.",placeholder:"e.g. 1998",min:"1900",max:String(new Date().getFullYear())},
 {name:"shepherdAboveName",label:"Name of the Shepherd Above You",type:"text",required:true,help:"Enter the full name of the senior church officer directly above you in the church's chain of command.",placeholder:"Enter the full name of the shepherd above you"},
 {name:"shepherdAboveRank",label:"Rank / Position of the Shepherd Above You",type:"select",required:true,options:["Regional Head","Superintendent","General Superintendent","Archdiocese","Shepherd","Other"],placeholder:"Select their rank or position",help:"Choose the rank or position of the person above you. Select the role that best describes the person to whom you report church matters or remit church funds."},
-{name:"shepherdAbovePhone",label:"Phone Number of the Shepherd Above You",type:"tel",help:"Enter a phone number where this senior church officer can be reached.",placeholder:"Enter their phone number"},
+{name:"shepherdAboveParish",label:"Parish / Unit of the Shepherd Above You",type:"text",help:"Enter the name of the parish or unit overseen by the shepherd above you.",placeholder:"Enter their parish or unit"},
 {name:"bankName",label:"Bank Name",type:"text",placeholder:"Enter the name of your bank"},
 {name:"accountHolderName",label:"Account Holder's Name",type:"text",help:"Enter the name exactly as it appears on the bank account.",placeholder:"Enter the account holder's full name"},
 {name:"accountNumber",label:"Bank Account Number",type:"text",inputmode:"numeric",placeholder:"Enter your bank account number"}
