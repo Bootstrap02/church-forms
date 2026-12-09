@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Church Information and Personal Records</title>
+<style>
+:root{--ink:#142238;--muted:#64748b;--line:#d5dee8;--brand:#173d63;--bg:#f3f6fa;--bad:#b42318;--ok:#067647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}header strong{display:block;color:var(--brand)}header span{font-size:13px;color:var(--muted)}
+main{max-width:760px;margin:24px auto;padding:0 16px 48px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+h1{font-size:25px;line-height:1.25;color:var(--brand);margin:0 0 8px}.intro{font-size:14px;color:var(--muted);margin:0 0 20px}.req{font-size:12px;color:var(--muted);margin:0 0 20px}
+.field{margin:0 0 17px}.field label{display:block;font-weight:650;font-size:14px}.help{font-size:12px;color:var(--muted);margin:2px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;margin-top:5px}
+textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #54799e;outline-offset:1px}
+.error{color:var(--bad);font-size:12px;margin-top:4px}.bad input,.bad select,.bad textarea{border-color:var(--bad)}
+.history-wrap{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:14px;margin:0 0 14px}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.history-head strong{font-size:14px}.history-grid{display:grid;gap:12px}.small-btn{border:1px solid var(--line);border-radius:9px;background:#fff;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.remove{color:var(--bad);border:0;background:transparent;padding:6px;cursor:pointer}
+.send{width:100%;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:650;padding:14px;cursor:pointer}.send:disabled{opacity:.6;cursor:wait}
+.notice{padding:12px;border-radius:9px;margin:0 0 16px;font-size:14px;background:#fff4e5;color:#8a4b08;border:1px solid #f5d7a6}.success{padding:26px;text-align:center;border:1px solid #9bd7b5;border-radius:14px;background:#fff}.success h2{color:var(--ok);margin-top:0}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(min-width:620px){.history-grid{grid-template-columns:1fr 1fr}.panel{padding:28px}}
+</style></head><body><header><strong>Celestial Church of Nigeria</strong><span>Church Information and Personal Records</span></header>
+<main><div class="panel" id="app"><noscript>This form requires JavaScript. Please open it in a modern browser.</noscript></div></main>
+<script>
+"use strict";
+const ENDPOINT="https://script.google.com/macros/s/AKfycbyxvAF9G2K1wUJdxOG9ZE0c44558pl1PDCFm3dg0LQXOlNpgslKfbqSZtsUNxHTLoTs/exec";
+const app=document.getElementById("app");
+const positions=["Member","Assistant","Parish Shepherd","Archdiocese Head","Superintendent","General Superintendent","Regional Head","Other"];
+const fields=[
+{name:"ecclesiasticalTitle",label:"Title / Ecclesiastical Title",type:"text",help:"Enter the title you use in the church or in formal correspondence.",placeholder:"e.g. Mr, Mrs, Anointed Prophet"},
+{name:"firstName",label:"First Name",type:"text",required:true,placeholder:"Enter your first name"},
+{name:"middleName",label:"Middle Name",type:"text",placeholder:"Enter your middle name, if any"},
+{name:"lastName",label:"Last Name",type:"text",required:true,placeholder:"Enter your surname"},
+{name:"gender",label:"Gender",type:"select",options:["Male","Female","Prefer not to say"],placeholder:"Select your gender"},
+{name:"dateOfBirth",label:"Date of Birth",type:"date",help:"Select your date of birth."},
+{name:"phoneNumber",label:"Phone Number",type:"tel",required:true,placeholder:"e.g. 08012345678"},
+{name:"emailAddress",label:"Email Address",type:"email",required:true,help:"Use your personal email address. If you are given access to the church platform, this can be used as your login email.",placeholder:"e.g. name@example.com"},
+{name:"residentialAddress",label:"Residential Address",type:"textarea",placeholder:"Enter your full home address"},
+{name:"nextOfKinName",label:"Next of Kin Name",type:"text",placeholder:"Enter the full name of your next of kin"},
+{name:"nextOfKinPhone",label:"Next of Kin Phone Number",type:"tel",placeholder:"Enter your next of kin's phone number"},
+{name:"currentPosition",label:"Current Position / Office in the Church",type:"select",required:true,options:positions,placeholder:"Select your current position or office",help:"Choose the position or office you currently hold. Select Other if it is not listed."},
+{name:"ecclesiasticalRank",label:"Ecclesiastical Rank",type:"text",placeholder:"e.g. Anointed Prophet"},
+{name:"positionStartDate",label:"Date You Assumed Your Current Position / Office",type:"date",help:"Enter the date you officially assumed your present position or office."},
+{name:"becameShepherdDate",label:"Date You Became a Shepherd",type:"date",help:"Complete this if you have been appointed as a shepherd."},
+{name:"ordinationDate",label:"Date of Ordination / Consecration",type:"date",help:"Enter your ordination or consecration date, if applicable."},
+{name:"serviceStatus",label:"Current Service Status",type:"select",options:["Active","Transfer","Retired","Suspended"],placeholder:"Select your current service status"},
+{name:"trainingQualifications",label:"Training and Qualifications",type:"textarea",placeholder:"List relevant church training, qualifications, courses or certificates."},
+{name:"additionalInformation",label:"Additional Information",type:"textarea",placeholder:"Enter any other information the church administration should know."},
+{name:"parishName",label:"Name of Your Church / Parish",type:"text",required:true,help:"Enter the full name of the parish where you currently serve or worship.",placeholder:"e.g. CCC Parish Name"},
+{name:"regionName",label:"Region Where Your Parish Is Located",type:"text",required:true,help:"Enter the region to which your parish belongs.",placeholder:"e.g. Oyo Central Region"},
+{name:"parishAddress",label:"Parish Address / Location",type:"textarea",placeholder:"Enter the full physical address or location of the parish"},
+{name:"parishPhone",label:"Parish Phone Number",type:"tel",placeholder:"Enter the official parish contact number"},
+{name:"parishEmail",label:"Parish Email Address",type:"email",placeholder:"Enter the parish's official email address"},
+{name:"parishYearEstablished",label:"Year the Parish Was Established",type:"number",help:"Enter the year the parish was founded.",placeholder:"e.g. 1998",min:"1900",max:String(new Date().getFullYear())},
+{name:"parishShepherdName",label:"Name of Your Current Parish Shepherd",type:"text",help:"Enter the full name of the person currently serving as shepherd of this parish.",placeholder:"Enter the parish shepherd's full name"},
+{name:"parishShepherdRank",label:"Rank / Title of Your Parish Shepherd",type:"text",placeholder:"Enter the parish shepherd's ecclesiastical rank or title"},
+{name:"parishShepherdPhone",label:"Parish Shepherd's Phone Number",type:"tel",placeholder:"Enter the parish shepherd's phone number"},
+{name:"parishShepherdEmail",label:"Parish Shepherd's Email Address",type:"email",placeholder:"Enter the parish shepherd's email address"},
+{name:"archdioceseName",label:"Name of the Archdiocese Above Your Parish",type:"text",required:true,help:"Enter the name of the archdiocese to which your parish belongs. This is the parish's supervising archdiocese.",placeholder:"Enter the archdiocese name"},
+{name:"archdioceseHeadName",label:"Name of the Archdiocese Head / Shepherd",type:"text",help:"Enter the full name of the person heading that archdiocese.",placeholder:"Enter the archdiocese head's full name"},
+{name:"archdioceseHeadRank",label:"Rank / Title of the Archdiocese Head",type:"text",placeholder:"Enter their ecclesiastical rank or title"},
+{name:"archdioceseHeadPhone",label:"Archdiocese Head's Phone Number",type:"tel",placeholder:"Enter their phone number"},
+{name:"archdioceseHeadEmail",label:"Archdiocese Head's Email Address",type:"email",placeholder:"Enter their email address"},
+{name:"archdioceseAddress",label:"Archdiocese Address / Location",type:"textarea",placeholder:"Enter the archdiocese office address or location"},
+{name:"reportingOfficerPosition",label:"Position of the Person You Report / Pay Church Money to",type:"select",required:true,options:["Parish Shepherd","Archdiocese Head","Superintendent","General Superintendent","Regional Head","Other"],placeholder:"Select the position of your immediate church officer",help:"Select the position of the person you report to or pay church money directly to. This is your immediate church officer, not necessarily the head of your parish's archdiocese."},
+{name:"reportingOfficerName",label:"Name of Your Immediate Church Officer",type:"text",required:true,help:"Enter the full name of the person directly above you in your church reporting line.",placeholder:"Enter their full name"},
+{name:"reportingOfficerRank",label:"Ecclesiastical Rank of Your Immediate Church Officer",type:"text",placeholder:"Enter their ecclesiastical rank or title"},
+{name:"reportingOfficerPhone",label:"Immediate Church Officer's Phone Number",type:"tel",placeholder:"Enter their phone number"},
+{name:"reportingOfficerEmail",label:"Immediate Church Officer's Email Address",type:"email",placeholder:"Enter their email address"},
+{name:"reportingOfficerUnit",label:"Parish / Unit / Area Overseen by Your Immediate Church Officer",type:"text",help:"Identify the parish, archdiocese, superintendency, region or area they oversee.",placeholder:"Enter the unit or area they oversee"},
+{name:"bankName",label:"Bank Name",type:"text",placeholder:"Enter the name of your bank"},
+{name:"accountHolderName",label:"Account Holder's Name",type:"text",help:"Enter the name exactly as it appears on the bank account.",placeholder:"Enter the account holder's full name"},
+{name:"accountNumber",label:"Bank Account Number",type:"text",inputmode:"numeric",placeholder:"Enter your bank account number"}
+];
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderField(f){let control;if(f.type==="select"){control='<select name="'+f.name+'" '+(f.required?'required':'')+'><option value="">'+esc(f.placeholder||"Choose…")+'</option>'+f.options.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("")+'</select>';}else if(f.type==="textarea"){control='<textarea name="'+f.name+'" placeholder="'+esc(f.placeholder||"")+'" '+(f.required?'required':'')+'></textarea>';}else{control='<input name="'+f.name+'" type="'+f.type+'" '+(f.required?'required':'')+' '+(f.placeholder?'placeholder="'+esc(f.placeholder)+'"':'')+' '+(f.min?'min="'+f.min+'"':'')+' '+(f.max?'max="'+f.max+'"':'')+' '+(f.inputmode?'inputmode="'+f.inputmode+'"':'')+'>';}return '<div class="field" data-field="'+f.name+'"><label for="'+f.name+'">'+esc(f.label)+(f.required?' *':'')+'</label>'+(f.help?'<p class="help">'+esc(f.help)+'</p>':'')+control+'<div class="error" aria-live="polite"></div></div>';}
+function historyRow(i){return '<div class="history-wrap" data-history-row><div class="history-head"><strong>Previous Appointment '+(i+1)+'</strong><button type="button" class="remove" data-remove>Remove</button></div><div class="history-grid">'+
+[['post','Previous Position Held','Enter the position or office held'],['parish','Parish / Unit Served','Enter the parish or unit'],['region','Region','Enter the region'],['fromDate','From (Date / Year)',''],['toDate','To (Date / Year)','Leave blank if you are still serving'],['notes','Additional Notes','']].map(([n,l,p])=>'<div class="field"><label>'+l+'</label><input data-history="'+n+'" type="text" placeholder="'+esc(p)+'"></div>').join("")+'</div></div>';}
+function draw(){app.innerHTML='<h1>Church Information and Personal Records</h1><p class="intro">Complete this form with your personal details and information about your current church service. Please provide accurate information. Fields marked * are required.</p><form id="mainForm" novalidate><div class="hp"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'+fields.filter(f=>!["bankName","accountHolderName","accountNumber"].includes(f.name)).map(renderField).join("")+
+'<div class="field"><label>Previous Service and Appointment History</label><p class="help">List previous positions or appointments you have held. Add one entry for each appointment, starting with the most recent. You may leave this blank if you have no previous appointments.</p><div id="historyRows">'+historyRow(0)+'</div><button class="small-btn" type="button" id="addHistory">+ Add another previous appointment</button></div>'+fields.filter(f=>["bankName","accountHolderName","accountNumber"].includes(f.name)).map(renderField).join("")+'<button class="send" id="submitBtn" type="submit">Submit Information</button></form>';}
+function collectHistory(){return [...document.querySelectorAll("[data-history-row]")].map(row=>{let o={};row.querySelectorAll("[data-history]").forEach(x=>o[x.dataset.history]=x.value.trim());return o;}).filter(o=>Object.values(o).some(Boolean));}
+function makePayload(formId,title,record){const labelMap=Object.fromEntries(fields.map(f=>[f.name,f.label]));labelMap.serviceHistory="Previous Service and Appointment History";const columns=Object.keys(record).map(k=>({key:k,label:labelMap[k]||k}));return {submissionId:crypto.randomUUID?crypto.randomUUID():String(Date.now()),formId,formTitle:title,submittedAt:new Date().toISOString(),columns,records:[record],website:""};}
+async function post(payload){const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});let json;try{json=await res.json();}catch{throw new Error("The church form service did not return a valid response.");}if(!res.ok||!json.ok)throw new Error(json.error||"The information could not be saved. Please try again.");}
+app.addEventListener("click",e=>{if(e.target.id==="addHistory"){const box=document.getElementById("historyRows");box.insertAdjacentHTML("beforeend",historyRow(box.children.length));}if(e.target.matches("[data-remove]")){const rows=[...document.querySelectorAll("[data-history-row]")];if(rows.length>1)e.target.closest("[data-history-row]").remove();}});
+app.addEventListener("submit",async e=>{if(e.target.id!=="mainForm")return;e.preventDefault();const form=e.target;if(!form.reportValidity())return;const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent="Submitting…";try{const data=Object.fromEntries(new FormData(form).entries());delete data.website;data.serviceHistory=JSON.stringify(collectHistory());const payload=makePayload("main-information","Church Information and Personal Records",data);await post(payload);app.innerHTML='<div class="success"><h2>Submission received</h2><p>Your church information has been submitted successfully.</p><p><a href="./index.html">Return to the forms home page</a></p></div>';}catch(err){let old=document.querySelector(".notice");if(!old){old=document.createElement("div");old.className="notice";form.prepend(old);}old.textContent=err.message;btn.disabled=false;btn.textContent="Submit Information";}});
+draw();
+</script></body></html>
