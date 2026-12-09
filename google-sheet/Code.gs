@@ -9,7 +9,7 @@ const FORM_TABS = {
   "platform-administrators": "Platform Administrators"
 };
 const MAX_COLUMNS = 150;
-const MAX_CELL = 2000;
+const MAX_CELL = 45000;
 const MAX_BODY = 200000;
 
 function doGet() {
